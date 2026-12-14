@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINLINE — telegraphed friendly-fire tactics</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#070b16;overflow:hidden;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#e8f2ff}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1100px 620px at 38% 30%,#16264d 0%,#0a1122 55%,#05080f 100%)}
+  #stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+  .btn{position:absolute;border:2px solid #37e0ff;background:rgba(10,30,52,.92);color:#dff6ff;
+    font:800 17px/1 inherit;letter-spacing:1.5px;padding:13px 18px;border-radius:10px;cursor:pointer;
+    box-shadow:0 0 14px rgba(55,224,255,.35);transition:transform .08s,background .12s}
+  .btn:hover{background:rgba(18,58,96,.95);transform:translateY(-1px)}
+  .btn:disabled{opacity:.35;cursor:default;transform:none}
+  #endTurn{right:1.6%;bottom:3.2%;width:21.5%;font-size:21px;padding:16px 10px;
+    border-color:#ffd166;color:#fff3d6;box-shadow:0 0 16px rgba(255,209,102,.35)}
+  #endTurn.pulse{animation:pulse .8s ease-in-out infinite alternate}
+  @keyframes pulse{from{box-shadow:0 0 8px rgba(255,209,102,.3)}to{box-shadow:0 0 30px rgba(255,209,102,.95)}}
+  #undo{right:14.2%;bottom:11.5%;width:10.5%;font-size:12.5px;padding:10px 2px;white-space:nowrap}
+  #confirm{right:1.6%;bottom:11.5%;width:11.8%;font-size:14px;padding:10px 2px;white-space:nowrap;
+    border-color:#7CFC9A;color:#e6ffe9;box-shadow:0 0 16px rgba(124,252,154,.4);display:none}
+  #playBtn{left:50%;top:63%;transform:translateX(-50%);font-size:26px;padding:18px 54px;
+    border-color:#ffd166;color:#fff3d6;box-shadow:0 0 34px rgba(255,209,102,.55)}
+  #playBtn:hover{transform:translateX(-50%) translateY(-2px)}
+  .small{font-size:13px;padding:8px 12px}
+  #helpBtn{right:1.6%;top:2%}
+  #muteBtn{right:8.2%;top:2%}
+  #overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    flex-direction:column;gap:18px;background:rgba(5,9,20,.72);z-index:5;text-align:center;padding:24px}
+  #overlay h2{font-size:44px;letter-spacing:5px;color:#ffd166;text-shadow:0 0 26px rgba(255,209,102,.6)}
+  #overlay p{font-size:18px;color:#c8dcf5;max-width:760px;line-height:1.55}
+  .cards{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+  .ucard{width:250px;padding:24px 20px;border:2px solid #37e0ff;border-radius:14px;cursor:pointer;
+    background:linear-gradient(180deg,rgba(16,44,78,.97),rgba(8,20,40,.97));
+    box-shadow:0 0 22px rgba(55,224,255,.3);transition:transform .12s}
+  .ucard:hover{transform:translateY(-6px) scale(1.03);border-color:#ffd166}
+  .ucard .ic{font-size:46px;color:#ffd166}
+  .ucard h3{margin:10px 0 8px;letter-spacing:1.5px;font-size:19px}
+  .ucard p{font-size:15px;color:#b9d2ee;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <button class="btn" id="playBtn">▶&nbsp; PLAY MISSION</button>
+  <button class="btn" id="confirm">✓ CONFIRM</button>
+  <button class="btn" id="undo">↩ UNDO MOVE</button>
+  <button class="btn" id="endTurn">END TURN ▸</button>
+  <button class="btn small" id="muteBtn">♪ SOUND</button>
+  <button class="btn small" id="helpBtn">? HELP</button>
+  <div id="overlay"></div>
+</div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
